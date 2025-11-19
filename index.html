@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 网站图标（可选，替换为自己的图标路径或删除） -->
+  <link rel="icon" type="image/svg+xml" href="/src/assets/favicon.svg">
+  <!-- 修复viewport警告：遵循现代浏览器规范，移除user-scalable -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 页面标题 -->
+  <title>电商管理系统 - 一站式生产运营管理平台</title>
+  <!-- 修复preload警告：添加as属性对应的type，明确资源类型 -->
+  <link rel="preload" href="/src/main.js" as="script" type="module">
+  <!-- 基础样式重置 + 禁止缩放（通过CSS替代user-scalable=no） -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      background-color: #f5f7fa;
+      color: #303133;
+      min-height: 100vh;
+      /* 禁止页面缩放（替代user-scalable=no，兼容现代浏览器） */
+      touch-action: manipulation;
+      -ms-touch-action: manipulation;
+    }
+    /* 加载中样式（优化首屏体验） */
+    #app {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .loading-container {
+      text-align: center;
+    }
+    .loading-spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #e0e0e0;
+      border-top: 4px solid #409eff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 16px;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    /* 额外兼容：禁止双指缩放（针对部分浏览器） */
+    html {
+      touch-action: pan-x pan-y;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+  </style>
+</head>
+<body>
+  <!-- Vue 挂载容器（与 main.js 中 app.mount('#app') 对应） -->
+  <div id="app">
+    <!-- 首屏加载动画（提升用户体验） -->
+    <div class="loading-container">
+      <div class="loading-spinner"></div>
+      <p>系统加载中...</p>
+    </div>
+  </div>
+
+  <!-- Vite 入口脚本（自动注入打包后的资源，无需手动修改） -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
